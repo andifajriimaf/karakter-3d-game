@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { SceneManager } from './scene.js';
 import { BootScene } from './scenes/BootScene.js';
 import { themeColor } from './theme.js';
+import { registerIcons } from './icons.js';
 
 const stage = document.getElementById('stage');
 
@@ -22,6 +23,8 @@ stage.appendChild(renderer.domElement);
 const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 500);
 camera.position.set(0, 3, 7);
 camera.lookAt(0, 0, 0);
+
+registerIcons(['arrow-up', 'arrow-down', 'arrow-left', 'arrow-right', 'shirt']);
 
 // On window so the running game can be inspected from outside the module graph.
 window.game = new SceneManager(renderer, camera, stage);
